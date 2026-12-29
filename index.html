@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>配信待機画面ジェネレータ</title>
+<style>body{font-family:sans-serif;margin:24px}canvas{max-width:100%;border:1px solid #ccc}label{display:block;margin:8px 0}</style></head>
+<body><h1>配信待機画面ジェネレータ</h1>
+<label>タイトル <input id="t" value="まもなく開始します"></label>
+<label>サブ <input id="s" value="Starting soon"></label>
+<label>背景色 <input id="c" type="color" value="#1a1a2e"></label>
+<label>文字色 <input id="f" type="color" value="#ffffff"></label>
+<button id="d">PNGをダウンロード</button><br><br>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+function draw(){x.fillStyle=c.value;x.fillRect(0,0,1920,1080);x.fillStyle=f.value;x.textAlign='center';
+x.font='bold 120px sans-serif';x.fillText(t.value,960,520);x.font='56px sans-serif';x.fillText(s.value,960,640);}
+[t,s,c,f].forEach(e=>e.addEventListener('input',draw));draw();
+d.onclick=()=>{const a=document.createElement('a');a.download='waiting-screen.png';a.href=cv.toDataURL('image/png');a.click();};
+</script></body></html>
